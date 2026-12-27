@@ -4,7 +4,7 @@ import { NAMES, DIALOGS } from './data/dialogs.js';
 import { CX, CY, makePerson, makeRect, moverHacia } from './scenes/Boot.js';
 
 if (typeof Phaser === 'undefined') {
-  console.error('Phaser no carg+¦. Revis+í que el script de Phaser se carg+¦ antes que main.js.');
+  console.error('Phaser no carg+ï¿½. Revis+ï¿½ que el script de Phaser se carg+ï¿½ antes que main.js.');
 }
 
 const CONFIG = {
@@ -27,6 +27,9 @@ function dist2(a, b) {
 // ---------------- Escena Boot ----------------
 
 class Boot extends Phaser.Scene {
+  constructor() {
+    super('Boot');
+  }
   preload() {}
   create() {
     this.scene.start('Title');
@@ -36,6 +39,9 @@ class Boot extends Phaser.Scene {
 // ---------------- Escena Title ----------------
 
 class Title extends Phaser.Scene {
+  constructor() {
+    super('Title');
+  }
   create() {
     makeRect(this, 0, 0, 320, 180, 0x000000, 0);
 
@@ -70,7 +76,7 @@ class Title extends Phaser.Scene {
   }
 }
 
-// ---------------- Clase base de cap+¡tulo ----------------
+// ---------------- Clase base de cap+ï¿½tulo ----------------
 
 class Chapter extends Phaser.Scene {
   constructor(key) {
@@ -195,7 +201,7 @@ class Chapter extends Phaser.Scene {
   ejecutarPaso() {}
 }
 
-// ---------------- Cap+¡tulo 1: La fiesta ----------------
+// ---------------- Cap+ï¿½tulo 1: La fiesta ----------------
 
 class Party extends Chapter {
   constructor() { super('Party'); }
@@ -227,7 +233,7 @@ class Party extends Chapter {
         }
         if (dist2(this.companion, { x: 120, y: 100 }) < 100) {
           this.step = 1;
-          this.setObjetivo('Ac+®rcate y sal+¦dalo (A)');
+          this.setObjetivo('Ac+ï¿½rcate y sal+ï¿½dalo (A)');
           this.mostrarIndicador(this.companion.x, this.companion.y - 22);
         }
         break;
@@ -272,7 +278,7 @@ class Party extends Chapter {
           if (this.nadoIdx >= this.nadoPuntos.length) {
             this.step = 6;
             this.ocultarIndicador();
-            this.setObjetivo('Salgan y sienten a charlar en un rinc+¦n');
+            this.setObjetivo('Salgan y sienten a charlar en un rinc+ï¿½n');
             this.mostrarIndicador(280, 150);
           } else {
             this.mostrarIndicador(this.nadoPuntos[this.nadoIdx].x, this.nadoPuntos[this.nadoIdx].y, 0x00ff00);
@@ -302,7 +308,7 @@ class Party extends Chapter {
   }
 }
 
-// ---------------- Cap+¡tulo 2: La distancia ----------------
+// ---------------- Cap+ï¿½tulo 2: La distancia ----------------
 
 class Distance extends Chapter {
   constructor() { super('Distance'); }
@@ -311,7 +317,7 @@ class Distance extends Chapter {
     makeRect(this, 0, 0, 320, 180, 0x121212, 0);
     this.player = makePerson(this, 60, 140, 0x4a4a4a);
     this.step = 0;
-    this.setObjetivo('Lleg+í a tu casa');
+    this.setObjetivo('Lleg+ï¿½ a tu casa');
     this.mostrarIndicador(290, 150);
   }
 
@@ -323,7 +329,7 @@ class Distance extends Chapter {
         if (dist2(this.player, { x: 290, y: 150 }) < 400) {
           this.step = 1;
           this.ocultarIndicador();
-          this.setObjetivo('Ella piensa en +®l');
+          this.setObjetivo('Ella piensa en +ï¿½l');
           this.dialog.show(DIALOGS.distancia_casa, () => {
             this.step = 2;
             this.setObjetivo('Enviale un mensaje (A)');
@@ -349,7 +355,7 @@ class Distance extends Chapter {
   }
 }
 
-// ---------------- Cap+¡tulo 3: Juntos ----------------
+// ---------------- Cap+ï¿½tulo 3: Juntos ----------------
 
 class Together extends Chapter {
   constructor() { super('Together'); }
@@ -372,7 +378,7 @@ class Together extends Chapter {
         if (dist2(this.player, this.companion) < 400) {
           this.step = 1;
           this.ocultarIndicador();
-          this.setObjetivo('Cena rom+íntica');
+          this.setObjetivo('Cena rom+ï¿½ntica');
           this.dialog.show(DIALOGS.juntos_cena_1, () => {
             this.step = 2;
             this.setObjetivo('Se enamoran y se mudan juntos');
