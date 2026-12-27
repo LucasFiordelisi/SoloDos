@@ -1,0 +1,6 @@
+{
+  "name": "una-historia-de-dos",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Juego narrativo 2D en pixel art con Phaser 4"
+}
