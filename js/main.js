@@ -3,6 +3,10 @@ import { Dialog } from './dialog.js';
 import { NAMES, DIALOGS } from './data/dialogs.js';
 import { CX, CY, makePerson, makeRect, moverHacia } from './scenes/Boot.js';
 
+if (typeof Phaser === 'undefined') {
+  console.error('Phaser no cargó. Revisá que el script de Phaser se cargó antes que main.js.');
+}
+
 const CONFIG = {
   width: 320,
   height: 180,
@@ -157,8 +161,6 @@ class Chapter extends Phaser.Scene {
     }
     this.player.x = fx;
     this.player.y = fy;
-    if (Input.x > 0) this.player.setFlipX(false);
-    else if (Input.x < 0) this.player.setFlipX(true);
   }
 
   setObjetivo(txt) {

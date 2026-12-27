@@ -12,7 +12,6 @@ export class Dialog {
     this.bg.setOrigin(0.5);
     this.bg.setDepth(100);
     this.bg.alpha = 0.85;
-    this.bg.setStrokeStyle(2, 0xffffff);
 
     this.nameText = scene.add.text(20, 140, '', {
       fontSize: '8px',
