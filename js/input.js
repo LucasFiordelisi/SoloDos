@@ -14,15 +14,15 @@ export const Input = {
     this.y = 0;
     this.action = this._justAction;
     this._justAction = false;
-    if (this._keys.has('ArrowUp') || this._keys.has('w') || this._keys.has('W')) this.y -= 1;
-    if (this._keys.has('ArrowDown') || this._keys.has('s') || this._keys.has('S')) this.y += 1;
-    if (this._keys.has('ArrowLeft') || this._keys.has('a') || this._keys.has('A')) this.x -= 1;
-    if (this._keys.has('ArrowRight') || this._keys.has('d') || this._keys.has('D')) this.x += 1;
+    if (this._keys.has('ArrowUp') || this._keys.has('KeyW')) this.y -= 1;
+    if (this._keys.has('ArrowDown') || this._keys.has('KeyS')) this.y += 1;
+    if (this._keys.has('ArrowLeft') || this._keys.has('KeyA')) this.x -= 1;
+    if (this._keys.has('ArrowRight') || this._keys.has('KeyD')) this.x += 1;
   },
 
   keyDown(code) {
     this._keys.add(code);
-    if (code === ' ' || code === 'Enter') this._justAction = true;
+    if (code === 'Space' || code === 'Enter' || code === 'NumpadEnter') this._justAction = true;
   },
 
   keyUp(code) {

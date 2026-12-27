@@ -8,7 +8,7 @@ export class Dialog {
     this.index = 0;
     this.onComplete = null;
 
-    this.bg = scene.add.rectangle(CX, 162, 300, 36, 0x000000);
+    this.bg = scene.add.rectangle(160, 162, 300, 36, 0x000000);
     this.bg.setOrigin(0.5);
     this.bg.setDepth(100);
     this.bg.alpha = 0.85;
